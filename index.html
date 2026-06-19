@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Mess Manager Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+      /* --- Design Token System & Resets --- */
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      
+      :root {
+        --bg-main: #0b0d10;
+        --bg-surface: #13161c;
+        --bg-input: #1c2029;
+        --accent: #fcd34d;
+        --accent-hover: #f59e0b;
+        --text-main: #f3f4f6;
+        --text-muted: #8e96a4;
+        --success: #10b981;
+        --success-bg: rgba(16, 185, 129, 0.12);
+        --error: #ef4444;
+        --error-bg: rgba(239, 68, 68, 0.12);
+        --border: rgba(255, 255, 255, 0.06);
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        padding: 20px 14px;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 24px;
+        text-align: center;
+        opacity: 0;
+      }
+
+      header h1 {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, #fff 60%, var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* --- Top Controls Cards Layout --- */
+      .top-bar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .card {
+        background: var(--bg-surface);
+        padding: 20px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      .card label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .card label span {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        color: var(--accent);
+        font-size: 13px;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(252, 211, 77, 0.08);
+        border-radius: 4px;
+      }
+
+      .range-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .card-rng input[type="range"] {
+        flex: 1;
+        -webkit-appearance: none;
+        appearance: none;
+        height: 6px;
+        border-radius: 4px;
+        background: var(--bg-input);
+        outline: none;
+      }
+
+      .card-rng input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(252, 211, 77, 0.4);
+      }
+
+      .range-value {
+        font-weight: 700;
+        width: 44px;
+        height: 36px;
+        font-size: 15px;
+        background-color: rgba(252, 211, 77, 0.1);
+        color: var(--accent);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(252, 211, 77, 0.15);
+      }
+
+      .card-input input {
+        width: 100%;
+        font-size: 15px;
+        padding: 12px 16px;
+        font-weight: 500;
+        background-color: var(--bg-input);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        outline: none;
+        color: var(--text-main);
+        font-family: inherit;
+        transition: border-color 0.2s;
+      }
+
+      .card-input input:focus {
+        border-color: var(--accent);
+      }
+
+      /* --- Members System Layout --- */
+      .members-feed {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .feed-header-desktop {
+        display: none; /* Hidden on mobile viewports */
+      }
+
+      /* Clean Mobile Card Structure */
+      .member-row {
+        background: var(--bg-surface);
+        border-radius: 4px;
+        padding: 18px;
+        border: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .member-cell.identity-field input {
+        font-size: 15px;
+        font-weight: 500;
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        padding: 12px 14px;
+        border-radius: 4px;
+        color: #fff;
+        width: 100%;
+        outline: none;
+      }
+      .member-cell.identity-field input:focus {
+        border-color: var(--accent);
+      }
+
+      .interactive-inputs-group {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .input-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .input-wrapper label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .input-wrapper input {
+        background: var(--bg-input);
+        border: 1px solid var(--border);
+        padding: 12px;
+        border-radius: 4px;
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        outline: none;
+        font-family: inherit;
+      }
+      .input-wrapper input:focus {
+        border-color: var(--accent);
+      }
+
+      .metrics-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 12px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+      }
+
+      .metric-box {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .metric-box span:first-child {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .metric-box span:last-child {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .status-ribbon {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+      }
+
+      .status-pill {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+      }
+
+      .status-pill.pill-refund {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+
+      .status-pill.pill-due {
+        background: var(--error-bg);
+        color: var(--error);
+      }
+
+      .status-pill .pill-title {
+        font-size: 10px;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+        opacity: 0.8;
+      }
+
+      .status-pill .pill-value {
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      /* --- Signature Footer View --- */
+      .manager-signature-footer {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        padding: 16px 20px;
+        border-radius: 4px;
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .manager-signature-footer strong {
+        color: var(--accent);
+      }
+
+      /* --- Action Bottom Deck Bar --- */
+      .action-bar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        opacity: 0;
+      }
+
+      button {
+        padding: 14px;
+        border: none;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 4px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.2s ease;
+        width: 100%;
+      }
+
+      button.btn-primary {
+        background: var(--accent);
+        color: #000;
+        box-shadow: 0 6px 16px rgba(252, 211, 77, 0.2);
+      }
+
+      button.btn-secondary {
+        background: var(--bg-surface);
+        color: var(--text-main);
+        border: 1px solid var(--border);
+      }
+
+      /* Reset Chrome/Safari spinners */
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      /* =========================================================
+         PREMIUM TABLET & DESKTOP ALIGNMENT ENGINE (>= 992px)
+         ========================================================= */
+      @media (min-width: 992px) {
+        body {
+          padding: 40px 24px;
+        }
+
+        header {
+          text-align: left;
+          margin-bottom: 32px;
+        }
+
+        header h1 {
+          font-size: 32px;
+        }
+
+        .top-bar {
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+        }
+
+        /* Replaces white layout table background with premium dark sheet grid */
+        .members-feed {
+          background: var(--bg-surface);
+          border-radius: 4px;
+          border: 1px solid var(--border);
+          padding: 0;
+          gap: 0;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Explicit 8-Column Aligned Sheet Grid */
+        .feed-header-desktop {
+          display: grid;
+          grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr 1.2fr 1fr 1fr;
+          gap: 12px;
+          padding: 16px 24px;
+          border-bottom: 1px solid var(--border);
+          font-size: 11px;
+          font-weight: 700;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+        }
+
+        .member-row {
+          grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr 1.2fr 1fr 1fr;
+          gap: 12px;
+          padding: 12px 24px;
+          background: transparent;
+          border: none;
+          border-radius: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+          align-items: center;
+          box-shadow: none;
+        }
+
+        .member-row:last-child {
+          border-bottom: none;
+        }
+
+        .member-cell.identity-field input {
+          padding: 10px 12px;
+          font-size: 14px;
+        }
+
+        .interactive-inputs-group {
+          display: contents;
+        }
+
+        .input-wrapper label {
+          display: none;
+        }
+
+        .input-wrapper input {
+          padding: 10px;
+          font-size: 14px;
+          text-align: left;
+        }
+
+        .metrics-grid {
+          display: contents;
+        }
+
+        .metric-box span:first-child {
+          display: none;
+        }
+
+        .metric-box span:last-child {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--text-main);
+        }
+
+        .status-ribbon {
+          display: contents;
+        }
+
+        .status-pill {
+          background: transparent !important;
+          padding: 0;
+          border-radius: 0;
+          align-items: flex-start;
+          justify-content: center;
+          text-align: left;
+        }
+
+        .status-pill .pill-title {
+          display: none;
+        }
+
+        .status-pill .pill-value {
+          font-size: 14px;
+        }
+        
+        .status-pill.pill-refund { color: var(--success); }
+        .status-pill.pill-due { color: var(--error); }
+
+        .action-bar {
+          grid-template-columns: auto auto;
+          justify-content: flex-start;
+          gap: 16px;
+        }
+
+        button {
+          width: auto;
+          padding: 12px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Mess Manager Pro</h1>
+      </header>
+
+      <div class="top-bar">
+        <div class="card card-input">
+          <label><span><i class="fa-solid fa-user-tie"></i></span> Manager Name</label>
+          <input type="text" id="managerNameInput" oninput="updateManagerName()" placeholder="Enter Manager Name" />
+        </div>
+
+        <div class="card card-rng">
+          <label><span><i class="fa-solid fa-users"></i></span> Total Members</label>
+          <div class="range-wrapper">
+            <input
+              type="range"
+              min="1"
+              max="20"
+              value="5"
+              id="memberRange"
+              oninput="updateMembers()"
+            />
+            <div class="range-value" id="memberCount">5</div>
+          </div>
+        </div>
+
+        <div class="card card-input">
+          <label><span><i class="fa-solid fa-handshake"></i></span> Masi (Per Head)</label>
+          <input type="number" id="masiCharge" value="400" oninput="calculate()" />
+        </div>
+
+        <div class="card card-input">
+          <label><span><i class="fa-solid fa-droplet"></i></span> Water (Total)</label>
+          <input type="number" id="waterCharge" value="100" oninput="calculate()" />
+        </div>
+
+        <div class="card card-input">
+          <label><span><i class="fa-solid fa-utensils"></i></span> Meal Rate</label>
+          <input type="number" id="mealRate" value="25" oninput="calculate()" />
+        </div>
+      </div>
+
+      <div class="members-feed" id="membersFeed">
+        <div class="feed-header-desktop">
+          <div>Member Name</div>
+          <div>Meals Eaten</div>
+          <div>Masi Cost</div>
+          <div>Water Cost</div>
+          <div>Deposit Given</div>
+          <div>Total Cost</div>
+          <div>Refund</div>
+          <div>Due</div>
+        </div>
+        
+        <div id="feedBody" style="display: contents;"></div>
+      </div>
+
+      <div class="manager-signature-footer">
+        <i class="fa-solid fa-circle-check" style="color: var(--success)"></i> System Managed & Generated by: <strong id="dynamicManagerDisplay">Satwik</strong>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" onclick="calculate()">
+          <i class="fa-solid fa-calculator"></i> Calculate Values
+        </button>
+        <button class="btn-secondary" onclick="downloadPDF()">
+          <i class="fa-solid fa-file-pdf"></i> Download Premium PDF
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let members = 5;
+
+      // Initialize UI Engine with Transitions
+      window.addEventListener("DOMContentLoaded", () => {
+        renderTable();
+        
+        gsap.to("header", { opacity: 1, duration: 0.3 });
+        gsap.to(".card", { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" });
+        gsap.to(".members-feed", { opacity: 1, duration: 0.4, delay: 0.15 });
+        gsap.to(".action-bar", { opacity: 1, duration: 0.3, delay: 0.25 });
+      });
+
+      // Instantly track and map manager signature updates
+      function updateManagerName() {
+        let nameVal = document.getElementById("managerNameInput").value.trim();
+        document.getElementById("dynamicManagerDisplay").innerText = nameVal || "None";
+      }
+
+      function updateMembers() {
+        members = document.getElementById("memberRange").value;
+        document.getElementById("memberCount").innerText = members;
+        renderTable();
+      }
+
+      function renderTable() {
+        let feedBody = document.getElementById("feedBody");
+        feedBody.innerHTML = "";
+
+        for (let i = 1; i <= members; i++) {
+          feedBody.innerHTML += `
+            <div class="member-row">
+              <div class="member-cell identity-field">
+                <input type="text" placeholder="Member Name ${i}" class="member-name">
+              </div>
+
+              <div class="interactive-inputs-group">
+                <div class="input-wrapper">
+                  <label>Meals Eaten</label>
+                  <input type="number" class="meal" value="0" oninput="calculate()">
+                </div>
+              </div>
+
+              <div class="metrics-grid" style="display: contents;">
+                <div class="metric-box">
+                  <span>Masi Cost</span>
+                  <span class="masi">0.00</span>
+                </div>
+                <div class="metric-box">
+                  <span>Water Cost</span>
+                  <span class="water">0.00</span>
+                </div>
+              </div>
+
+              <div class="interactive-inputs-group">
+                <div class="input-wrapper">
+                  <label>Deposit Given</label>
+                  <input type="number" class="deposit" value="0" oninput="calculate()">
+                </div>
+              </div>
+
+              <div class="metrics-grid" style="display: contents;">
+                <div class="metric-box">
+                  <span>Accumulated Total Cost</span>
+                  <span class="total">0.00</span>
+                </div>
+              </div>
+
+              <div class="status-ribbon">
+                <div class="status-pill pill-refund">
+                  <span class="pill-title">Refund</span>
+                  <span class="pill-value refund">0.00</span>
+                </div>
+                <div class="status-pill pill-due">
+                  <span class="pill-title">Due</span>
+                  <span class="pill-value due">0.00</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        calculate(); 
+      }
+
+      function calculate() {
+        let masiPer = Number(document.getElementById("masiCharge").value) || 0;
+        let waterTotal = Number(document.getElementById("waterCharge").value) || 0;
+        let rate = Number(document.getElementById("mealRate").value) || 0;
+
+        let waterPer = members > 0 ? (waterTotal / members) : 0;
+
+        let meals = document.querySelectorAll(".meal");
+        let deposits = document.querySelectorAll(".deposit");
+        let masiEls = document.querySelectorAll(".masi");
+        let waterEls = document.querySelectorAll(".water");
+        let totals = document.querySelectorAll(".total");
+        let refunds = document.querySelectorAll(".refund");
+        let dues = document.querySelectorAll(".due");
+
+        for (let i = 0; i < members; i++) {
+          if(!meals[i]) continue;
+          
+          let meal = Number(meals[i].value) || 0;
+          let deposit = Number(deposits[i].value) || 0;
+
+          let mealCost = meal * rate;
+          let totalCost = mealCost + masiPer + waterPer;
+          let balance = deposit - totalCost;
+
+          masiEls[i].innerText = masiPer.toFixed(2);
+          waterEls[i].innerText = waterPer.toFixed(2);
+          totals[i].innerText = totalCost.toFixed(2);
+
+          if (balance > 0) {
+            refunds[i].innerText = balance.toFixed(2);
+            dues[i].innerText = "0.00";
+          } else {
+            refunds[i].innerText = "0.00";
+            dues[i].innerText = Math.abs(balance).toFixed(2);
+          }
+        }
+      }
+
+      function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF('p', 'mm', 'a4');
+        let mgr = document.getElementById("managerNameInput").value.trim() || "Satwik";
+
+        doc.setFillColor(19, 22, 28); 
+        doc.rect(0, 0, 210, 25, "F");
+        
+        doc.setTextColor(252, 211, 77); 
+        doc.setFont("Helvetica", "bold");
+        doc.setFontSize(16);
+        doc.text("MESS MONTHLY FINANCIAL REPORT", 14, 16);
+
+        doc.setTextColor(142, 150, 164);
+        doc.setFont("Helvetica", "normal");
+        doc.setFontSize(9);
+        doc.text(`Date: ${new Date().toLocaleDateString()}`, 165, 16);
+
+        let startY = 40;
+        doc.setFillColor(245, 246, 248);
+        doc.rect(14, startY, 182, 16, "F");
+        doc.setTextColor(28, 32, 41);
+        doc.setFont("Helvetica", "bold");
+        doc.setFontSize(8.5);
+        
+        let masiUnit = Number(document.getElementById("masiCharge").value).toFixed(2);
+        let waterUnitTotal = Number(document.getElementById("waterCharge").value).toFixed(2);
+        let currentMealRate = Number(document.getElementById("mealRate").value).toFixed(2);
+        
+        doc.text(`Masi Cost: ${masiUnit}`, 18, startY + 10);
+        doc.text(`Water Total: ${waterUnitTotal}`, 82, startY + 10);
+        doc.text(`Meal Rate: ${currentMealRate}`, 154, startY + 10);
+
+        startY += 28;
+        const headers = ["Name", "Meals", "Masi", "Water", "Deposit", "Total Cost", "Refund", "Due"];
+        let xPositions = [14, 48, 65, 82, 102, 126, 156, 182];
+
+        doc.setFillColor(36, 40, 48);
+        doc.rect(14, startY - 5, 182, 8, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("Helvetica", "bold");
+        
+        headers.forEach((h, i) => { doc.text(h, xPositions[i], startY); });
+
+        doc.setFont("Helvetica", "normal");
+        doc.setTextColor(40, 40, 40);
+        let rows = document.querySelectorAll(".member-row");
+        let y = startY + 8;
+
+        rows.forEach((row, idx) => {
+          let name = row.querySelector(".member-name").value || `Member ${idx + 1}`;
+          let meal = row.querySelector(".meal").value || "0";
+          let masi = row.querySelector(".masi").innerText;
+          let water = row.querySelector(".water").innerText;
+          let deposit = row.querySelector(".deposit").value || "0";
+          let total = row.querySelector(".total").innerText;
+          let refund = row.querySelector(".refund").innerText;
+          let due = row.querySelector(".due").innerText;
+
+          if(idx % 2 === 1) {
+             doc.setFillColor(248, 249, 250);
+             doc.rect(14, y - 4, 182, 7, "F");
+          }
+
+          let items = [name, meal, masi, water, deposit, total, refund, due];
+          items.forEach((txt, i) => { doc.text(String(txt), xPositions[i], y); });
+          y += 7;
+          if (y > 270) { doc.addPage(); y = 25; }
+        });
+
+        y += 10;
+        doc.setDrawColor(220, 224, 230);
+        doc.line(14, y, 196, y);
+        y += 6;
+        doc.setFont("Helvetica", "bolditalic");
+        doc.setTextColor(110, 115, 125);
+        doc.text(`System Managed & Generated by ${mgr}`, 14, y);
+
+        doc.save(`Mess-Financial-Report-${mgr}.pdf`);
+      }
+    </script>
+  </body>
+</html>
