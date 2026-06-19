@@ -5,7 +5,6 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-<<<<<<< HEAD
     <title>Mess Manager Pro</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,26 +18,10 @@
     <style>
       /* --- Design Token System & Resets --- */
       *, *::before, *::after {
-=======
-    <title>Mess Manager</title>
-
-    <!-- PDF Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    />
-
-    <style>
-      *,
-      *::before,
-      *::after {
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
-<<<<<<< HEAD
       
       :root {
         --bg-main: #0b0d10;
@@ -62,21 +45,81 @@
         padding: 20px 14px;
         min-height: 100vh;
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* --- Premium Page Loader Layout --- */
+      #page-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bg-main);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+
+      #page-loader img {
+        width: 50px;
+        height: auto;
+        animation: pulseLogo 2s infinite ease-in-out;
+      }
+
+      .loader-track {
+        width: 300px;
+        height: 1px;
+        background: var(--bg-input);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .loader-bar {
+        width: 100%;
+        height: 100%;
+        background: var(--accent);
+        position: absolute;
+        left: -100%;
+      }
+
+      .loader-text {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 500;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+
+      @keyframes pulseLogo {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.05); opacity: 1; }
       }
 
       .container {
         max-width: 1280px;
         margin: 0 auto;
+        visibility: hidden; /* Delayed display until loader finishes */
       }
 
       header {
-        margin-bottom: 24px;
-        text-align: center;
+        margin-bottom: 34px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
         opacity: 0;
       }
 
+      header img {
+        width: 55px;
+        height: auto;
+      }
+
       header h1 {
-        font-size: 26px;
+        font-size: 21px;
         font-weight: 800;
         letter-spacing: -0.5px;
         background: linear-gradient(135deg, #fff 60%, var(--accent));
@@ -164,155 +207,10 @@
         align-items: center;
         justify-content: center;
         border: 1px solid rgba(252, 211, 77, 0.15);
-=======
-      body {
-        font-family: "Segoe UI", sans-serif;
-        background: #1e1f21;
-        box-sizing: border-box;
-        padding: 40px 20px;
-      }
-
-      .top-bar {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 15px;
-        margin-bottom: 20px;
-      }
-
-      .card {
-        background: #232527;
-        padding: 25px;
-        border-radius: 6px;
-        box-shadow: 0 0 12px #0000004f;
-      }
-
-      .card-rng input {
-        width: 100%;
-        height: 4px;
-      }
-
-      .range-value {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        line-height: 1;
-        font-weight: 700;
-        width: 60px;
-        font-size: 20px;
-        height: 40px;
-        background-color: #fff36f;
-        padding-bottom: 3px;
-        color: #232527;
-        border-radius: 4px;
-      }
-
-      table {
-        width: max-content;
-        border-collapse: collapse;
-        background: #fff;
-        border-radius: 5px;
-        overflow: hidden;
-      }
-
-      th {
-        background: #fff36f;
-        padding: 10px 16px;
-        font-weight: 600;
-        font-size: 14px;
-        color: #000000;
-      }
-
-      td {
-        padding: 8px;
-        text-align: center;
-        border-bottom: 1px solid #989898;
-      }
-
-      input.table-input {
-        width: 80px;
-      }
-
-      table input {
-    border: none;
-    outline: none;
-    color: #fff;
-    border-radius: 2px;
-    height: 31px;
-    padding: 3px 7px;
-    background: #333;
-      }
- table input.deposit,
-            table input.meal {
-                text-align: center;
-            }
-
-            table input::placeholder {
-                opacity: 1;
-                color: #fff;
-            }
-
-      .refund {
-        color: green;
-        font-weight: bold;
-      }
-      .due {
-        color: red;
-        font-weight: bold;
-      }
-
-      button {
-    margin-top: 15px;
-    padding: 13px 22px;
-    border: none;
-    background: #fff36f;
-    color: #000;
-    font-weight: 600;
-    border-radius: 25px;
-    letter-spacing: 1px;
-    cursor: pointer;
-      }
-
-       button + button {
-           margin-left: 15px;
-       }
-
-      .card label {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        font-size: 20px;
-                  margin-bottom: 20px;
-        color: #ebebeb;
-      }
-
-      .card label span {
-        width: 50px;
-        height: 50px;
-        display: flex;
-        color: #232527;
-        font-size: 17px;
-        align-items: center;
-        justify-content: center;
-        background-color: #fff36f;
-        border-radius: 100%;
-      }
-
-      .range-value-wrap {
-        text-align: right;
-      }
-
-      .range-value-out {
-        display: flex;
-        align-items: center;
-        flex-direction: row-reverse;
-        gap: 20px;
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
       }
 
       .card-input input {
         width: 100%;
-<<<<<<< HEAD
         font-size: 15px;
         padding: 12px 16px;
         font-weight: 500;
@@ -329,7 +227,7 @@
         border-color: var(--accent);
       }
 
-      /* --- Members System Layout --- */
+      /* --- Members Layout Matrix --- */
       .members-feed {
         display: grid;
         grid-template-columns: 1fr;
@@ -338,10 +236,9 @@
       }
 
       .feed-header-desktop {
-        display: none; /* Hidden on mobile viewports */
+        display: none;
       }
 
-      /* Clean Mobile Card Structure */
       .member-row {
         background: var(--bg-surface);
         border-radius: 4px;
@@ -471,7 +368,6 @@
         font-weight: 800;
       }
 
-      /* --- Signature Footer View --- */
       .manager-signature-footer {
         background: var(--bg-surface);
         border: 1px solid var(--border);
@@ -489,7 +385,6 @@
         color: var(--accent);
       }
 
-      /* --- Action Bottom Deck Bar --- */
       .action-bar {
         display: grid;
         grid-template-columns: 1fr;
@@ -525,7 +420,6 @@
         border: 1px solid var(--border);
       }
 
-      /* Reset Chrome/Safari spinners */
       input::-webkit-outer-spin-button,
       input::-webkit-inner-spin-button {
         -webkit-appearance: none;
@@ -533,7 +427,7 @@
       }
 
       /* =========================================================
-         PREMIUM TABLET & DESKTOP ALIGNMENT ENGINE (>= 992px)
+         TABLET & DESKTOP ALIGNMENT ENGINE (>= 992px)
          ========================================================= */
       @media (min-width: 992px) {
         body {
@@ -541,8 +435,11 @@
         }
 
         header {
+          flex-direction: row;
+          justify-content: flex-start;
           text-align: left;
           margin-bottom: 32px;
+          gap: 18px;
         }
 
         header h1 {
@@ -554,7 +451,6 @@
           gap: 16px;
         }
 
-        /* Replaces white layout table background with premium dark sheet grid */
         .members-feed {
           background: var(--bg-surface);
           border-radius: 4px;
@@ -564,7 +460,6 @@
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
 
-        /* Explicit 8-Column Aligned Sheet Grid */
         .feed-header-desktop {
           display: grid;
           grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr 1.2fr 1fr 1fr;
@@ -660,55 +555,30 @@
         button {
           width: auto;
           padding: 12px 24px;
-=======
-        font-size: 19px;
-        padding: 10px 14px;
-        font-weight: 600;
-        background-color: #353535;
-        border: 1px solid #ffffff38;
-        border-radius: 5px;
-        outline: none;
-        text-align: center;
-        letter-spacing: 1px;
-        color: #fff;
-      }
-
-      .scroll-inner {
-        overflow-x: auto;
-        padding-bottom: 12px;
-        margin-bottom: 12px;
-      }
-
-      @media (max-width: 578px) {
-        body {
-          padding: 30px 12px;
-        }
-
-        .top-bar {
-          grid-template-columns: unset;
-          gap: 15px;
-          margin-bottom: 20px;
-        }
-
-        .card label {
-          font-weight: 500;
-          margin-bottom: 20px;
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
         }
       }
     </style>
   </head>
   <body>
-<<<<<<< HEAD
-    <div class="container">
+
+    <div id="page-loader">
+      <img src="logo.png" alt="Logo" onerror="this.src='https://placehold.co/120x120/13161c/fcd34d?text=B'">
+      <div class="loader-text">Loading System Engine</div>
+      <div class="loader-track">
+        <div class="loader-bar" id="loader-progress"></div>
+      </div>
+    </div>
+
+    <div class="container" id="main-container">
       <header>
-        <h1>Mess Manager Pro</h1>
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+        <h1>Mess Manager</h1>
       </header>
 
       <div class="top-bar">
         <div class="card card-input">
           <label><span><i class="fa-solid fa-user-tie"></i></span> Manager Name</label>
-          <input type="text" id="managerNameInput" oninput="updateManagerName()" placeholder="Enter Manager Name" />
+          <input type="text" id="managerNameInput" oninput="updateManagerName()" placeholder="Enter Manager Name" value="Satwik" />
         </div>
 
         <div class="card card-rng">
@@ -774,86 +644,38 @@
     <script>
       let members = 5;
 
-      // Initialize UI Engine with Transitions
       window.addEventListener("DOMContentLoaded", () => {
         renderTable();
         
-        gsap.to("header", { opacity: 1, duration: 0.3 });
-        gsap.to(".card", { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" });
-        gsap.to(".members-feed", { opacity: 1, duration: 0.4, delay: 0.15 });
-        gsap.to(".action-bar", { opacity: 1, duration: 0.3, delay: 0.25 });
+        // Exact 6-Second Loader Sequence Engine
+        gsap.to("#loader-progress", {
+          left: "0%",
+          duration: 5.6,
+          ease: "power1.inOut",
+          onComplete: () => {
+            gsap.to("#page-loader", {
+              opacity: 0,
+              duration: 0.4,
+              onComplete: () => {
+                document.getElementById("page-loader").style.display = "none";
+                document.getElementById("main-container").style.visibility = "visible";
+                
+                // Content Entry Timings
+                gsap.to("header", { opacity: 1, duration: 0.3 });
+                gsap.to(".card", { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" });
+                gsap.to(".members-feed", { opacity: 1, duration: 0.4, delay: 0.15 });
+                gsap.to(".action-bar", { opacity: 1, duration: 0.3, delay: 0.25 });
+              }
+            });
+          }
+        });
       });
 
-      // Instantly track and map manager signature updates
       function updateManagerName() {
         let nameVal = document.getElementById("managerNameInput").value.trim();
-        document.getElementById("dynamicManagerDisplay").innerText = nameVal || "None";
+        document.getElementById("dynamicManagerDisplay").innerText = nameVal || "Satwik";
       }
 
-=======
-    <div class="top-bar">
-      <div class="card card-rng">
-        <label><span><i class="fa-solid fa-users"></i></span> Total Members</label>
-        <div class="range-value-out">
-          <div class="range-value-wrap">
-            <div class="range-value" id="memberCount">5</div>
-          </div>
-          <input
-            type="range"
-            min="1"
-            max="20"
-            value="5"
-            id="memberRange"
-            oninput="updateMembers()"
-          />
-        </div>
-      </div>
-
-      <div class="card card-input">
-        <label><span><i class="fa-solid fa-children"></i></span> Masi Charge (Per Member)</label>
-        <input type="number" id="masiCharge" value="400" />
-      </div>
-
-      <div class="card card-input">
-        <label><span><i class="fa-solid fa-droplet"></i></span> Water Charge (Total)</label>
-        <input type="number" id="waterCharge" value="100" />
-      </div>
-
-      <div class="card card-input">
-        <label><span><i class="fa-solid fa-percent"></i></span> Meal Rate</label>
-        <input type="number" id="mealRate" value="25" />
-      </div>
-    </div>
-
-    <div class="scroll-inner">
-        <table id="table">
-        <thead>
-            <tr>
-            <th>Name</th>
-            <th>Meal</th>
-            <th>Masi</th>
-            <th>Water</th>
-            <th>Deposit</th>
-            <th>Total Cost</th>
-            <th>Refund</th>
-            <th>Due</th>
-            </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-        </table>
-    </div>
-
-    <button onclick="calculate()">
-      <i class="fa-solid fa-calculator"></i> Calculate
-    </button>
-    <button onclick="downloadPDF()">
-      <i class="fa-solid fa-file-lines"></i> Download PDF
-    </button>
-
-    <script>
-      let members = 5;
-
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
       function updateMembers() {
         members = document.getElementById("memberRange").value;
         document.getElementById("memberCount").innerText = members;
@@ -861,7 +683,6 @@
       }
 
       function renderTable() {
-<<<<<<< HEAD
         let feedBody = document.getElementById("feedBody");
         feedBody.innerHTML = "";
 
@@ -926,33 +747,6 @@
         let rate = Number(document.getElementById("mealRate").value) || 0;
 
         let waterPer = members > 0 ? (waterTotal / members) : 0;
-=======
-        let tbody = document.getElementById("tableBody");
-        tbody.innerHTML = "";
-
-        for (let i = 1; i <= members; i++) {
-          tbody.innerHTML += `
-        <tr>
-            <td><input placeholder="Name ${i}"></td>
-            <td><input type="number" class="meal table-input" value="0"></td>
-            <td class="masi">0</td>
-            <td class="water">0</td>
-            <td><input type="number" class="deposit table-input" value="0"></td>
-            <td class="total">0</td>
-            <td class="refund">0</td>
-            <td class="due">0</td>
-        </tr>
-        `;
-        }
-      }
-
-      function calculate() {
-        let masiPer = Number(document.getElementById("masiCharge").value);
-        let waterTotal = Number(document.getElementById("waterCharge").value);
-        let rate = Number(document.getElementById("mealRate").value);
-
-        let waterPer = waterTotal / members;
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
 
         let meals = document.querySelectorAll(".meal");
         let deposits = document.querySelectorAll(".deposit");
@@ -963,7 +757,6 @@
         let dues = document.querySelectorAll(".due");
 
         for (let i = 0; i < members; i++) {
-<<<<<<< HEAD
           if(!meals[i]) continue;
           
           let meal = Number(meals[i].value) || 0;
@@ -971,15 +764,6 @@
 
           let mealCost = meal * rate;
           let totalCost = mealCost + masiPer + waterPer;
-=======
-          let meal = Number(meals[i].value);
-          let deposit = Number(deposits[i].value);
-
-          let mealCost = meal * rate;
-
-          let totalCost = mealCost + masiPer + waterPer;
-
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
           let balance = deposit - totalCost;
 
           masiEls[i].innerText = masiPer.toFixed(2);
@@ -988,178 +772,213 @@
 
           if (balance > 0) {
             refunds[i].innerText = balance.toFixed(2);
-<<<<<<< HEAD
             dues[i].innerText = "0.00";
           } else {
             refunds[i].innerText = "0.00";
-=======
-            dues[i].innerText = "0";
-          } else {
-            refunds[i].innerText = "0";
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
             dues[i].innerText = Math.abs(balance).toFixed(2);
           }
         }
       }
 
       function downloadPDF() {
+        let mgr = document.getElementById("managerNameInput").value.trim();
+        let masiVal = document.getElementById("masiCharge").value;
+        let waterVal = document.getElementById("waterCharge").value;
+        let mealVal = document.getElementById("mealRate").value;
+
+        // Main Validation
+        if (!mgr || !masiVal || !waterVal || !mealVal) {
+            alert("Please fill all required fields.");
+            return;
+        }
+
+        let names = document.querySelectorAll(".member-name");
+        let meals = document.querySelectorAll(".meal");
+        let deposits = document.querySelectorAll(".deposit");
+
+        for (let i = 0; i < names.length; i++) {
+            if (names[i].value.trim() === "") {
+                alert(`Please enter Member ${i + 1} Name`);
+                names[i].focus();
+                return;
+            }
+
+            if (meals[i].value === "") {
+                alert(`Please enter Meals for ${names[i].value}`);
+                meals[i].focus();
+                return;
+            }
+
+            if (deposits[i].value === "") {
+                alert(`Please enter Deposit for ${names[i].value}`);
+                deposits[i].focus();
+                return;
+            }
+        }
+
         const { jsPDF } = window.jspdf;
-<<<<<<< HEAD
-        const doc = new jsPDF('p', 'mm', 'a4');
-        let mgr = document.getElementById("managerNameInput").value.trim() || "Satwik";
+        const doc = new jsPDF("p", "mm", "a4");
 
-        doc.setFillColor(19, 22, 28); 
-        doc.rect(0, 0, 210, 25, "F");
-        
-        doc.setTextColor(252, 211, 77); 
-        doc.setFont("Helvetica", "bold");
-        doc.setFontSize(16);
-        doc.text("MESS MONTHLY FINANCIAL REPORT", 14, 16);
+        // Header
+        doc.setFillColor(15, 23, 42);
+        doc.rect(0, 0, 210, 35, "F");
 
-        doc.setTextColor(142, 150, 164);
-        doc.setFont("Helvetica", "normal");
+        doc.setFillColor(252, 211, 77);
+        doc.rect(0, 32, 210, 3, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(18);
+        doc.setFont("helvetica", "bold");
+        doc.text("MESS MANAGER REPORT", 14, 18);
+
         doc.setFontSize(9);
-        doc.text(`Date: ${new Date().toLocaleDateString()}`, 165, 16);
+        doc.text(new Date().toLocaleDateString(), 160, 18);
 
-        let startY = 40;
-        doc.setFillColor(245, 246, 248);
-        doc.rect(14, startY, 182, 16, "F");
-        doc.setTextColor(28, 32, 41);
-        doc.setFont("Helvetica", "bold");
-        doc.setFontSize(8.5);
-        
-        let masiUnit = Number(document.getElementById("masiCharge").value).toFixed(2);
-        let waterUnitTotal = Number(document.getElementById("waterCharge").value).toFixed(2);
-        let currentMealRate = Number(document.getElementById("mealRate").value).toFixed(2);
-        
-        doc.text(`Masi Cost: ${masiUnit}`, 18, startY + 10);
-        doc.text(`Water Total: ${waterUnitTotal}`, 82, startY + 10);
-        doc.text(`Meal Rate: ${currentMealRate}`, 154, startY + 10);
+        // Info Card
+        doc.setFillColor(248, 249, 250);
+        doc.roundedRect(14, 42, 182, 22, 2, 2, "F");
 
-        startY += 28;
-        const headers = ["Name", "Meals", "Masi", "Water", "Deposit", "Total Cost", "Refund", "Due"];
-        let xPositions = [14, 48, 65, 82, 102, 126, 156, 182];
-
-        doc.setFillColor(36, 40, 48);
-        doc.rect(14, startY - 5, 182, 8, "F");
-        doc.setTextColor(255, 255, 255);
-        doc.setFont("Helvetica", "bold");
-        
-        headers.forEach((h, i) => { doc.text(h, xPositions[i], startY); });
-
-        doc.setFont("Helvetica", "normal");
-        doc.setTextColor(40, 40, 40);
-        let rows = document.querySelectorAll(".member-row");
-        let y = startY + 8;
-
-        rows.forEach((row, idx) => {
-          let name = row.querySelector(".member-name").value || `Member ${idx + 1}`;
-          let meal = row.querySelector(".meal").value || "0";
-          let masi = row.querySelector(".masi").innerText;
-          let water = row.querySelector(".water").innerText;
-          let deposit = row.querySelector(".deposit").value || "0";
-          let total = row.querySelector(".total").innerText;
-          let refund = row.querySelector(".refund").innerText;
-          let due = row.querySelector(".due").innerText;
-
-          if(idx % 2 === 1) {
-             doc.setFillColor(248, 249, 250);
-             doc.rect(14, y - 4, 182, 7, "F");
-          }
-
-          let items = [name, meal, masi, water, deposit, total, refund, due];
-          items.forEach((txt, i) => { doc.text(String(txt), xPositions[i], y); });
-          y += 7;
-          if (y > 270) { doc.addPage(); y = 25; }
-        });
-
-        y += 10;
-        doc.setDrawColor(220, 224, 230);
-        doc.line(14, y, 196, y);
-        y += 6;
-        doc.setFont("Helvetica", "bolditalic");
-        doc.setTextColor(110, 115, 125);
-        doc.text(`System Managed & Generated by ${mgr}`, 14, y);
-
-        doc.save(`Mess-Financial-Report-${mgr}.pdf`);
-      }
-    </script>
-  </body>
-</html>
-=======
-        const doc = new jsPDF();
-
-        // Title Banner
-        doc.setFillColor(76, 175, 80);
-        doc.rect(0, 0, 210, 20, "F");
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(16);
-        doc.text("Mess Monthly Report", 70, 13);
-
-        doc.setTextColor(0, 0, 0);
+        doc.setTextColor(33, 37, 41);
         doc.setFontSize(10);
 
-        let startY = 30;
+        doc.text(`Manager : ${mgr}`, 20, 52);
+        doc.text(`Members : ${members}`, 20, 59);
 
-        // Table Header
+        doc.text(`Meal Rate : Rs. ${mealVal}`, 110, 52);
+        doc.text(`Water Cost : Rs. ${waterVal}`, 110, 59);
+
+        let startY = 78;
+
         const headers = [
-          "Name",
-          "Meal",
-          "Total Cost",
-          "Deposit",
-          "Refund",
-          "Due",
+            "Member",
+            "Meals",
+            "Masi",
+            "Water",
+            "Deposit",
+            "Total",
+            "Refund",
+            "Due"
         ];
-        let xPositions = [10, 40, 65, 100, 135, 165];
 
-        doc.setFont(undefined, "bold");
+        const x = [14, 50, 66, 82, 100, 126, 154, 178];
+
+        doc.setFillColor(15, 23, 42);
+        doc.rect(14, startY - 5, 182, 8, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(8);
+
         headers.forEach((h, i) => {
-          doc.text(h, xPositions[i], startY);
+            doc.text(h, x[i], startY);
         });
 
-        startY += 5;
-        doc.setLineWidth(0.5);
-        doc.line(10, startY, 200, startY);
-
-        doc.setFont(undefined, "normal");
-
-        // Table Data
-        let rows = document.querySelectorAll("#table tbody tr");
         let y = startY + 8;
 
-        rows.forEach((row) => {
-          let cols = row.querySelectorAll("td");
+        let grandMeals = 0;
+        let grandDeposit = 0;
+        let grandCost = 0;
+        let grandRefund = 0;
+        let grandDue = 0;
 
-          let name = cols[0].querySelector("input").value || "-";
-          let meal = cols[1].querySelector("input").value;
-          let total = cols[5].innerText;
-          let deposit = cols[4].querySelector("input").value;
-          let refund = cols[6].innerText;
-          let due = cols[7].innerText;
+        document.querySelectorAll(".member-row").forEach((row, index) => {
+            let name = row.querySelector(".member-name").value;
+            let meal = row.querySelector(".meal").value;
+            let masi = row.querySelector(".masi").innerText;
+            let water = row.querySelector(".water").innerText;
+            let deposit = row.querySelector(".deposit").value;
+            let total = row.querySelector(".total").innerText;
+            let refund = row.querySelector(".refund").innerText;
+            let due = row.querySelector(".due").innerText;
 
-          let data = [name, meal, total, deposit, refund, due];
+            grandMeals += Number(meal);
+            grandDeposit += Number(deposit);
+            grandCost += Number(total);
+            grandRefund += Number(refund);
+            grandDue += Number(due);
 
-          data.forEach((txt, i) => {
-            doc.text(String(txt), xPositions[i], y);
-          });
+            if (index % 2) {
+                doc.setFillColor(248, 249, 250);
+                doc.rect(14, y - 4, 182, 7, "F");
+            }
 
-          y += 8;
+            doc.setTextColor(40, 40, 40);
+            doc.setFont("helvetica", "normal");
 
-          // page break
-          if (y > 280) {
-            doc.addPage();
-            y = 20;
-          }
+            let data = [
+                name,
+                meal,
+                masi,
+                water,
+                deposit,
+                total,
+                refund,
+                due
+            ];
+
+            data.forEach((item, i) => {
+                doc.text(String(item), x[i], y);
+            });
+
+            y += 7;
+
+            if (y > 255) {
+                doc.addPage();
+                y = 25;
+            }
         });
 
-        // Footer summary
+        // Summary Cards
         y += 10;
-        doc.setFont(undefined, "bold");
-        doc.text("Generated by Mess Manager Satwik", 10, y);
+        if (y > 255) {
+            doc.addPage();
+            y = 25;
+        }
 
-        doc.save("Mess-Report.pdf");
+        doc.setFillColor(240, 253, 244);
+        doc.roundedRect(14, y, 55, 18, 2, 2, "F");
+
+        doc.setFillColor(239, 246, 255);
+        doc.roundedRect(77, y, 55, 18, 2, 2, "F");
+
+        doc.setFillColor(254, 242, 242);
+        doc.roundedRect(140, y, 55, 18, 2, 2, "F");
+
+        doc.setFont("helvetica", "bold");
+
+        doc.setTextColor(22, 163, 74);
+        doc.text(`Refund`, 20, y + 6);
+        doc.text(`Rs. ${grandRefund.toFixed(2)}`, 20, y + 13);
+
+        doc.setTextColor(37, 99, 235);
+        doc.text(`Deposit`, 83, y + 6);
+        doc.text(`Rs. ${grandDeposit.toFixed(2)}`, 83, y + 13);
+
+        doc.setTextColor(220, 38, 38);
+        doc.text(`Due`, 146, y + 6);
+        doc.text(`Rs. ${grandDue.toFixed(2)}`, 146, y + 13);
+
+        y += 28;
+        if (y > 270) {
+            doc.addPage();
+            y = 25;
+        }
+
+        doc.setDrawColor(220, 220, 220);
+        doc.line(14, y, 196, y);
+
+        doc.setTextColor(120);
+        doc.setFontSize(9);
+        doc.setFont("helvetica", "normal");
+
+        doc.text(
+            `Generated By ${mgr} | Mess Manager Pro`,
+            105,
+            y + 8,
+            { align: "center" }
+        );
+
+        doc.save(`Mess-Report-${mgr}.pdf`);
       }
     </script>
   </body>
 </html>
->>>>>>> b5ed5f63e8ad1557eba5bbd6b3ab29d18156b104
